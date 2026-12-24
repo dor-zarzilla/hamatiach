@@ -1,6 +1,6 @@
 // Leroy. One big parametric head for the close-ups, the same head small for the street.
-import { INK, TAU, S, L, F, B, circ, rect, cloud, rng, lerp, clamp, sprite, blit, dots, text, P, curl } from './ink.js?v=a2ddd640';
-import { fig, shoe } from './rig.js?v=a2ddd640';
+import { INK, TAU, S, L, F, B, circ, rect, cloud, rng, lerp, clamp, sprite, blit, dots, text, P, curl } from './ink.js?v=00f70780';
+import { fig, shoe } from './rig.js?v=00f70780';
 const SK = '#e2ab88', SK2 = '#b97f6a', LIT = '#f5cbaa', HAIR = '#2a1f2b', HAIR2 = '#5b4550';
 export const MOODS = {
   calm: { brow: 0, eye: .56, mouth: 'flat' }, happy: { brow: .45, eye: .5, mouth: 'grin', cheek: 1 }, soft: { brow: .4, eye: .42, mouth: 'smile', cheek: 1 }, sip: { brow: .5, eye: .08, mouth: 'pucker', cheek: 1 },

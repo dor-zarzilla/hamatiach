@@ -1,6 +1,6 @@
 // Yoav, known as Kipi: the head he has in his own games, on this game's skeleton.
-import { INK, TAU, S, L, F, B, P, circ, rect, cloud, curl, rng, lerp, clamp, sprite, blit, dots, text } from './ink.js?v=a2ddd640';
-import { fig, shoe } from './rig.js?v=a2ddd640';
+import { INK, TAU, S, L, F, B, P, circ, rect, cloud, curl, rng, lerp, clamp, sprite, blit, dots, text } from './ink.js?v=00f70780';
+import { fig, shoe } from './rig.js?v=00f70780';
 const SKIN = '#e8a982', SKIN2 = '#c27c63', LIT = '#f8c9a2', HAIR = '#2b2031', HAIR2 = '#574559', GREY = '#b8aab6', BEARD = '#3a2a35';
 
 // mood: brow (−1 angry … 1 surprised), eye (0 closed … 1.5 bulging), look [x,y], mouth name, tilt

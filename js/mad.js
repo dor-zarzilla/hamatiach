@@ -1,5 +1,5 @@
 // The mad versions: what falls from the sky, and what it does to each of them. Also a fortune teller's sky.
-import { INK, TAU, S, L, F, B, circ, rect, clamp, lerp, text, rng, starburst } from './ink.js?v=a2ddd640';
+import { INK, TAU, S, L, F, B, circ, rect, clamp, lerp, text, rng, starburst } from './ink.js?v=00f70780';
 const sin = Math.sin, cos = Math.cos, W = '#fff4dc';
 export const MAD = { leroy: ['המטיח ממתכת', 'שום דבר לא עובר דרכו'], tula: ['ביצת הפתעה', 'אף אחד לא יודע מה יש בפנים'], yoav: ['בנג׳ו הזהב', 'אי אפשר לעמוד במקום'], sagi: ['עד הפאקינג בוקר MODE', 'לא עצם עין. עכשיו זה יוצא מהן'] };
 export function banjo(g, x, y, a = 0, t = 0, k = 1) {

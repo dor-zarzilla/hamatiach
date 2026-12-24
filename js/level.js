@@ -1,7 +1,7 @@
 // Three streets of south Tel Aviv. Buildings are drawn once to sprites; sky, light and traffic are live.
-import { INK, TAU, S, L, F, B, circ, rect, cloud, hatch, dots, text, rng, sprite, blit, clamp, lerp, starburst } from './ink.js?v=a2ddd640';
-import { scooter } from './foes.js?v=a2ddd640';
-import { xl } from './gang.js?v=a2ddd640';
+import { INK, TAU, S, L, F, B, circ, rect, cloud, hatch, dots, text, rng, sprite, blit, clamp, lerp, starburst } from './ink.js?v=00f70780';
+import { scooter } from './foes.js?v=00f70780';
+import { xl } from './gang.js?v=00f70780';
 const W = '#fff4dc', BW = 660, BH = 960, RES = 1.35, SLOT = 640, G0 = 392; // G0: height of the street floor. A door is a head taller than Leroy
 export const THEMES = {
   flor: { n: 'פלורנטין', time: 'בוקר, 08:12', sky: ['#4fb3d8', '#8fd6d8', '#ffd9a0', '#ffb48a'], amb: '#d3cbe6', skyL: '#ffffff', far: ['#7fb4cc', '#5f93b8'], cl: '#fff4e4', road: '#6d6a90', road2: '#565378', walk: '#c9bfd6', walkL: '#9a8fb8', sun: '#fff0b0', night: 0,

@@ -1,6 +1,6 @@
 // Mamuka. The nicest giant in the central station, until somebody touches his juice.
-import { INK, S, L, F, B, P, circ, rect, cloud, curl, rng, dots, text, sprite, blit } from './ink.js?v=a2ddd640';
-import { shoe } from './rig.js?v=a2ddd640';
+import { INK, S, L, F, B, P, circ, rect, cloud, curl, rng, dots, text, sprite, blit } from './ink.js?v=00f70780';
+import { shoe } from './rig.js?v=00f70780';
 const SK = '#e6a585', SK2 = '#bd7560', LIT = '#f8c6a4', HAIR = '#33262c';
 // Everything below is measured off his photo: a tall forehead, brows sitting right on deep dark eyes,
 // a long nose, high cheeks that the smile pushes up, and a jaw that narrows to the chin.

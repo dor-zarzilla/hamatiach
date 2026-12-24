@@ -1,5 +1,5 @@
 // One skeleton for everybody. Feet at (0,0), faces +x, about 320 units tall.
-import { INK, S, F, L, B, circ, rect, clamp } from './ink.js?v=a2ddd640';
+import { INK, S, F, L, B, circ, rect, clamp } from './ink.js?v=00f70780';
 export const HIP = -122, SH = -208;
 // Two-bone limb as an inked tube. bend: +1 knee forward, -1 elbow back.
 export function limb(g, x0, y0, x1, y1, len, bend, w, col, hi, w2 = w) {

@@ -1,6 +1,6 @@
 // Dor and Sharon, visiting from abroad, plus everything the gang carries: Sagi's bag, Tula's microwave, energy cans on fire.
-import { INK, TAU, S, L, F, B, P, circ, rect, cloud, rng, lerp, dots, text, sprite, blit, starburst } from './ink.js?v=a2ddd640';
-import { shoe } from './rig.js?v=a2ddd640';
+import { INK, TAU, S, L, F, B, P, circ, rect, cloud, rng, lerp, dots, text, sprite, blit, starburst } from './ink.js?v=00f70780';
+import { shoe } from './rig.js?v=00f70780';
 const W = '#fff4dc', sin = Math.sin, cos = Math.cos;
 const D1 = '#efc2a0', D2 = '#c78a70', D3 = '#ffdfc2', DH = '#241b22', DH2 = '#5a4650';
 function wave(g, x, y, s, len, w, c) { const a = [x, y], n = 5; for (let i = 1; i <= n; i++) a.push(x + s * i * len * .05 + sin(i * 1.7 + x) * (6 + i * 1.6), y + i / n * len); B(g, a, w, c); }

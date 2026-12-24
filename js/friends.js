@@ -1,6 +1,6 @@
 // The rest of the gang, each measured off a photo: Dvir, Sagi, Tula, and the little one who rides on Kipi's shoulders.
-import { INK, TAU, S, L, F, B, P, circ, rect, cloud, curl, rng, lerp, dots, text, sprite, blit } from './ink.js?v=a2ddd640';
-import { fig, shoe, limb } from './rig.js?v=a2ddd640';
+import { INK, TAU, S, L, F, B, P, circ, rect, cloud, curl, rng, lerp, dots, text, sprite, blit } from './ink.js?v=00f70780';
+import { fig, shoe, limb } from './rig.js?v=00f70780';
 const W = '#fff4dc';
 const teeth = (g, x0, x1, y0, y1, n, c = '#d8c0b6') => { for (let i = 1; i < n; i++) { const x = lerp(x0, x1, i / n); L(g, `M${x} ${y0} L${x} ${y1}`, 1.6, c); } };
 // one eye, set up by each face. m: open 0..1.3, sk2 shade, ir iris

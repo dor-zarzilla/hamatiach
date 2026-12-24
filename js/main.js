@@ -1,19 +1,19 @@
 // Entry point: menus, story scenes, saving, and the loop.
-import { Stage } from './render.js?v=a2ddd640';
-import { clamp, guardSprites, INK } from './ink.js?v=a2ddd640';
-import { View, TAG } from './view.js?v=a2ddd640';
-import { Fight, LEVELS, PERKS, zoneX } from './fight.js?v=a2ddd640';
-import { FOES, BOSSES } from './foes.js?v=a2ddd640';
-import { THEMES } from './level.js?v=a2ddd640';
-import { MOODS, head, cup, leroy } from './leroy.js?v=a2ddd640';
-import { yoav, vase, YM, head as yhead } from './yoav.js?v=a2ddd640';
-import { HEROES, RIVAL } from './heroes.js?v=a2ddd640';
-import { carryKid, FACES, tulaHero, tulaFace, sagiHero, sagiFace } from './friends.js?v=a2ddd640';
-import { bowl, micro, cola, bag } from './gang.js?v=a2ddd640';
-import { audio } from './audio.js?v=a2ddd640';
-import { input, pad2, key, clear, take, dir, touch, initPad, setTwo, pollPads, turn, extra } from './input.js?v=a2ddd640';
-import { MAD } from './mad.js?v=a2ddd640';
-import { available, open as wire, newCode, inClaude, waiting, offer } from './net.js?v=a2ddd640';
+import { Stage } from './render.js?v=00f70780';
+import { clamp, guardSprites, INK } from './ink.js?v=00f70780';
+import { View, TAG } from './view.js?v=00f70780';
+import { Fight, LEVELS, PERKS, zoneX } from './fight.js?v=00f70780';
+import { FOES, BOSSES } from './foes.js?v=00f70780';
+import { THEMES } from './level.js?v=00f70780';
+import { MOODS, head, cup, leroy } from './leroy.js?v=00f70780';
+import { yoav, vase, YM, head as yhead } from './yoav.js?v=00f70780';
+import { HEROES, RIVAL } from './heroes.js?v=00f70780';
+import { carryKid, FACES, tulaHero, tulaFace, sagiHero, sagiFace } from './friends.js?v=00f70780';
+import { bowl, micro, cola, bag } from './gang.js?v=00f70780';
+import { audio } from './audio.js?v=00f70780';
+import { input, pad2, key, clear, take, dir, touch, initPad, setTwo, pollPads, turn, extra } from './input.js?v=00f70780';
+import { MAD } from './mad.js?v=00f70780';
+import { available, open as wire, newCode, inClaude, waiting, offer } from './net.js?v=00f70780';
 const $ = id => document.getElementById(id), KEY = 'hamatiach-1', stage = new Stage($('cv')), sin = Math.sin;
 let save = { v: 1, hero: 'leroy', m: 3, lvl: 0, perks: {}, score: 0, best: 0, seen: {}, done: 0 }, G = null, V = null, mode = 'title', cine = null, acts = {}, T = 0, from = 0, hudK = '';
 // ---- the frame. A phone held upright gets the whole page on its side, so the street is wide
@@ -32,8 +32,10 @@ const H = () => HEROES[save.hero] || HEROES.leroy;
 const btn = k => co?.kind === 'local' ? { g: '<kbd>L</kbd> / <kbd>F</kbd>', k: '<kbd>K</kbd> / <kbd>G</kbd>', s: '<kbd>J</kbd> / <kbd>H</kbd>', m: '<kbd>חיצים</kbd> / <kbd>WASD</kbd>', j: '<kbd>I</kbd> / <kbd>R</kbd>' }[k] : touch() ? { g: '<b class=kg>יד</b>', k: '<b class=kk>רגל</b>', s: `<b class=ks>${H().sbtn}</b>`, m: '<b>גרירה</b>', j: '<b class=kj>קפיצה</b>' }[k] : { g: '<kbd>רווח</kbd>', k: '<kbd>X</kbd>', s: '<kbd>C</kbd>', m: '<kbd>חיצים</kbd>', j: '<kbd>Z</kbd>' }[k];
 const NAMES = LEVELS.map(l => THEMES[l.th].n);
 // ---- title
+const SITE = 'https://dor-zarzilla.github.io/hamatiach/'; let here = false; // inside Claude the front page sends everybody to the real address, where two can play without an account
 function title() {
   leave(); wide(false); $('mate').hidden = true; mode = 'title'; $('card').className = ''; tip(); $('hud').hidden = $('boss').hidden = $('pad').hidden = $('pauseb').hidden = true; V = new View('flor'); G = new Fight(0, {}, () => { }); V.f = G; G.props = []; G.p.st = 'cine'; G.p.x = 700; G.p.z = 128; V.cx = 700; V.zoom = V.zt = 1.5; V.tl = 1; const f = G.spawn('agent', 1); f.st = 'held'; f.lie = 1; f.guard = false; V.pose = t => ({ mood: 'rage', shiver: 1, hf: [-22, -326 + sin(t * 9) * 3, 1], hb: [42, -324 + sin(t * 9) * 3, 1], ff: [42, 0], fb: [-42, 0], crouch: .2 + sin(t * 9) * .03 }); V.duo = (g, t) => { const q = Math.abs(sin(t * 4.5)); g.save(); g.translate(p0.x - 238, p0.z + 14 - q * 26); g.scale(.86, .86); yoav(g, carryKid({ mood: ['oo', 'ah', 'ee', 'all'][(t * 1.43 | 0) % 4], pl: (t * 1.43 % 1) / 1.43, turn: .45, crouch: .1 + (1 - q) * .2, hf: [40, -150], hb: [56, -230], ff: [28, -q * 14], fb: [-26, -q * 8], bounce: q }, 'l', { arms: 1, wave: t * 9 })); g.restore(); { g.save(); g.translate(p0.x - 352, p0.z + 34); g.scale(.86, .86); sagiHero(g, { mood: sin(t * 1.4) > .3 ? 'rage' : 'happy', lean: sin(t * 1.8) * .1, crouch: .08, hf: [6, -106], hb: [50, -300 + sin(t * 6) * 10, 1], itemF: (g, x, y) => bag(g, x, y + 8, sin(t * 4) * .14), itemB: (g, x, y) => cola(g, x, y - 26, .2, 1.1) }); g.restore(); } { const w = Math.abs(sin(t * 5.2)); g.save(); g.translate(p0.x - 128, p0.z + 46); g.scale(.74, .74); tulaHero(g, { mood: 'happy', crouch: .08 + w * .12, hf: [52, -126 - w * 8], hb: [84, -130 - w * 8], mid: g => micro(g, 82, -150 - w * 8, 0, 1.3, sin(t * 2) > .2 ? t : 0) }); g.restore(); } }; const p0 = G.p; audio.mode('title', 'flor');
+  if (inClaude() && !here) return show(`<div class="name"><h1>המטיח</h1><p>המשחק עבר לאתר משלו.<br>שם אפשר גם לשחק ביחד, בלי חשבון.</p><a class="big" href="${SITE}" target="_blank" rel="noopener" data-focus>לשחק באתר</a><button data-act="here">לשחק כאן</button></div>`, 'title', { here: () => { here = true; title(); } });
   const go = save.lvl > 0 && save.lvl < LEVELS.length; show(`<div class="name"><h1>המטיח</h1><p>לירוי רצה קפה. קיפי רצה זבל.<br>תולה רצתה מרק. שגיא רצה קולה.</p>${go ? `<button class="big" data-focus data-act="cont">להמשיך: ${NAMES[save.lvl]}</button><div class="pair"><button data-act="new">משחק חדש</button><button data-act="swap">להחליף דמות</button></div>` : `<button class="big" data-focus data-act="new">יאללה, להטיח</button>`}<div class="pair"><button data-act="two">לשחק ביחד</button><button data-act="how">איך מטיחים</button></div>${save.best ? `<small>שיא: ${save.best.toLocaleString('en-US')}</small>` : ''}</div>`, 'title', { new: () => pick(() => { save.lvl = 0; save.perks = {}; save.score = 0; store(); wipe(() => level(0)); }), swap: () => pick(() => { store(); wipe(() => level(save.lvl)); }), cont: () => { full(); wipe(() => level(save.lvl)); }, two: together, how: () => how(title) });
 }
 // who are you today?

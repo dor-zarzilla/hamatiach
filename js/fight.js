@@ -1,8 +1,8 @@
 // The fight: Leroy, the people, the physics of putting one into the other. Drawing lives in view.js.
-import { clamp, lerp } from './ink.js?v=a2ddd640';
-import { FOES, BOSSES } from './foes.js?v=a2ddd640';
-import { PROPS, wallAt } from './level.js?v=a2ddd640';
-import { HEROES } from './heroes.js?v=a2ddd640';
+import { clamp, lerp } from './ink.js?v=00f70780';
+import { FOES, BOSSES } from './foes.js?v=00f70780';
+import { PROPS, wallAt } from './level.js?v=00f70780';
+import { HEROES } from './heroes.js?v=00f70780';
 export const Z0 = 22, Z1 = 196, K = .86;
 const R = Math.random, pick = l => l[R() * l.length | 0], sgn = v => v < 0 ? -1 : 1;
 export const PERKS = {

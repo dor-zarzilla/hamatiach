@@ -1,8 +1,8 @@
 // The people who ruin his coffee. Every head is drawn once per mood and cached.
-import { INK, TAU, S, L, F, B, circ, rect, cloud, curl, rng, sprite, blit, dots, text } from './ink.js';
-import { fig, shoe } from './rig.js';
-import { MAMUKA } from './mamuka.js';
-import { DVIR, TULA, SAGI_BOSS, MEGA } from './friends.js';
+import { INK, TAU, S, L, F, B, circ, rect, cloud, curl, rng, sprite, blit, dots, text } from './ink.js?v=a2ddd640';
+import { fig, shoe } from './rig.js?v=a2ddd640';
+import { MAMUKA } from './mamuka.js?v=a2ddd640';
+import { DVIR, TULA, SAGI_BOSS, MEGA } from './friends.js?v=a2ddd640';
 const W = '#fff4dc';
 // mood: n neutral, a angry, h hurt/screaming, d dizzy, s smug
 function eyes(g, m, o = {}) {

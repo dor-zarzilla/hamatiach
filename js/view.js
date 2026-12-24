@@ -1,21 +1,21 @@
 // Draws a Fight and turns its events into noise, shaking, swearing and jokes.
-import { INK, TAU, S, L, F, B, circ, rect, cloud, text, clamp, lerp, outBack, rng, starburst, sprite, blit } from './ink.js';
-import { leroy, cup } from './leroy.js';
-import { yoav } from './yoav.js';
-import { can } from './mamuka.js';
-import { kid, carryKid, tulaHero, tulaFace, sagiHero, SAGI, TULA } from './friends.js';
-import { MAD, banjo, madEgg, gift, chrome, eyes, hado, ball, marker, skyDark, planets, note } from './mad.js';
-import { DOR, SHARON, cola, butt, xl, bag, micro, egg, brolly, guitar, taxi, flame } from './gang.js';
+import { INK, TAU, S, L, F, B, circ, rect, cloud, text, clamp, lerp, outBack, rng, starburst, sprite, blit } from './ink.js?v=a2ddd640';
+import { leroy, cup } from './leroy.js?v=a2ddd640';
+import { yoav } from './yoav.js?v=a2ddd640';
+import { can } from './mamuka.js?v=a2ddd640';
+import { kid, carryKid, tulaHero, tulaFace, sagiHero, SAGI, TULA } from './friends.js?v=a2ddd640';
+import { MAD, banjo, madEgg, gift, chrome, eyes, hado, ball, marker, skyDark, planets, note } from './mad.js?v=a2ddd640';
+import { DOR, SHARON, cola, butt, xl, bag, micro, egg, brolly, guitar, taxi, flame } from './gang.js?v=a2ddd640';
 const PALS = { sagi: SAGI, dor: DOR, sharon: SHARON, tula: TULA };
 export const TAG = ['#ffd23f', '#5ee0c0'];
 // what each of them yells when it is time for everybody
 const HELP = { leroy: 'יש מכות!!', tula: 'מת העולם!!', sagi: 'עד הבוקר!!', yoav: 'באתי לעזרת חבר!!', dor: 'הסאונד עליי!!', sharon: 'תירגעו!!' }, PENS = ['#ff3d7f', '#2d6fd1', '#25b7a8', '#ff8f3d', '#7a2fb5', '#ffd23f'];
-import { HEROES, INTO, RIVAL } from './heroes.js';
-import { foeFig, keys, shaker, tote, phone, folder, sign, scooter } from './foes.js';
-import { Street, prop } from './level.js';
-import { FX } from './fx.js';
-import { audio } from './audio.js';
-import { K, Z0, Z1, zoneX } from './fight.js';
+import { HEROES, INTO, RIVAL } from './heroes.js?v=a2ddd640';
+import { foeFig, keys, shaker, tote, phone, folder, sign, scooter } from './foes.js?v=a2ddd640';
+import { Street, prop } from './level.js?v=a2ddd640';
+import { FX } from './fx.js?v=a2ddd640';
+import { audio } from './audio.js?v=a2ddd640';
+import { K, Z0, Z1, zoneX } from './fight.js?v=a2ddd640';
 // a wall of juice rolling down the street, and the jet out of a shaken can
 function juice(g, s, t, co) { const d = Math.sign(s.vx), n = 5; g.scale(d, 1); g.globalAlpha = Math.min(1, s.t * 6); for (let i = 0; i < n; i++) { const y = lerp(Z0 - 8, Z1 + 8, i / (n - 1)) - s.z, q = sin(t * 13 + i * 1.7), H = 62 + q * 7; g.save(); g.translate(-i * 7 + q * 6, y); S(g, `M-104 6 C-84 2 -66 ${-H * .35} -48 ${-H * .74} C-34 ${-H * 1.12} 14 ${-H * 1.2} 36 ${-H * .72} C44 ${-H * .5} 36 ${-H * .3} 22 ${-H * .34} C28 ${-H * .56} 8 ${-H * .66} -4 ${-H * .42} C-12 ${-H * .2} 4 2 30 6Z`, co ? '#8a4a2a' : '#ff9a2e', 5.5, g => { F(g, `M-110 10 C-70 0 -50 ${-H * .4} -36 ${-H * .5} C-30 ${-H * .2} -20 0 10 12Z`, co ? '#5a2c18' : '#d8641f'); B(g, [-50, -H * .66, -24, -H * .96, 16, -H * .86], 7, co ? '#d8a070' : '#ffd98a'); }); for (let k = 0; k < 3; k++) S(g, circ(24 + k * 8 + sin(t * 17 + i + k * 2) * 7, -H * .74 - k * 9 - Math.abs(sin(t * 10 + i * 2 + k)) * 14, 7 - k * 1.6), k % 2 ? co ? '#c98a5a' : '#ffc23a' : W, 3.4); g.restore(); } }
 function jet(g, f, t) { const co = f.id === 'sagi', C1 = co ? '#8a4a2a' : '#ff9a2e', C2 = co ? '#d8a070' : '#ffe2a0', C3 = co ? '#5a2c18' : '#d8641f', k = f.sp.k, x0 = f.x + f.dir * 122 * k, y0 = f.z - 112 * k, n = 9, u = clamp(f.t / .15, 0, 1), Lx = Math.max(60, f.reach - 122 * k), up = [], dn = []; g.save(); g.translate(x0, y0); g.scale(f.dir, 1); for (let i = 0; i <= n; i++) { const q = i / n, y = 150 * q * q, w = (10 + q * 46) * u + sin(t * 38 + i * 2) * 6; up.push([q * Lx, y - w]); dn.unshift([q * Lx, y + w]); } const pts = [...up, [Lx + 34, 150], ...dn].flat(); S(g, pts, C1, 6.5, g => { L(g, up.map(([x, y], i) => [x, y + 16 + i * 3]).flat(), 12, C2); L(g, dn.map(([x, y]) => [x, y - 12]).flat(), 10, C3); }); for (let i = 0; i < 12; i++) { const q = (t * 2.4 + i / 12) % 1; S(g, circ(q * Lx, 150 * q * q + sin(i * 7) * (24 + 60 * q), 5 + i % 4 * 3), i % 2 ? '#ffc23a' : '#fff4dc', 3.4); } g.restore(); }

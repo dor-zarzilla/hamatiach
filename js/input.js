@@ -1,5 +1,5 @@
 // Keyboard, touch and gamepad become one record per player. Presses are queued, so none is lost.
-import { audio } from './audio.js';
+import { audio } from './audio.js?v=a2ddd640';
 const $ = id => document.getElementById(id);
 const ONE = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'g', KeyJ: 'g', KeyX: 'k', KeyK: 'k', KeyC: 's', KeyL: 's', KeyZ: 'j', KeyI: 'j', Enter: 'g', KeyV: 'v' };
 // two on one keyboard: arrows and the right hand side, letters and the left

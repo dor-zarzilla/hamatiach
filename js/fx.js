@@ -1,5 +1,5 @@
 // Particles, comic sound-words and speech balloons. One pool per scene.
-import { INK, TAU, S, F, L, circ, rect, text, starburst, clamp, outBack, cloud } from './ink.js';
+import { INK, TAU, S, F, L, circ, rect, text, starburst, clamp, outBack, cloud } from './ink.js?v=a2ddd640';
 export class FX {
   constructor() { this.p = []; this.w = []; this.b = []; }
   burst(x, y, n, o = {}) { for (let i = 0; i < n; i++) { const a = (o.a ?? -Math.PI / 2) + (Math.random() - .5) * (o.sp ?? 5), v = (o.v || 260) * (.4 + Math.random()); this.p.push({ k: o.k || 'dot', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: o.g ?? 900, r: (o.r || 6) * (.6 + Math.random() * .8), c: Array.isArray(o.c) ? o.c[i % o.c.length] : o.c || '#fff', t: 0, l: (o.l || .8) * (.7 + Math.random() * .6), a: Math.random() * 6, va: (Math.random() - .5) * 14 }); } if (this.p.length > 260) this.p.splice(0, this.p.length - 260); }

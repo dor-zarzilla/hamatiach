@@ -1,19 +1,19 @@
 // Entry point: menus, story scenes, saving, and the loop.
-import { Stage } from './render.js';
-import { clamp, guardSprites, INK } from './ink.js';
-import { View, TAG } from './view.js';
-import { Fight, LEVELS, PERKS, zoneX } from './fight.js';
-import { FOES, BOSSES } from './foes.js';
-import { THEMES } from './level.js';
-import { MOODS, head, cup, leroy } from './leroy.js';
-import { yoav, vase, YM, head as yhead } from './yoav.js';
-import { HEROES, RIVAL } from './heroes.js';
-import { carryKid, FACES, tulaHero, tulaFace, sagiHero, sagiFace } from './friends.js';
-import { bowl, micro, cola, bag } from './gang.js';
-import { audio } from './audio.js';
-import { input, pad2, key, clear, take, dir, touch, initPad, setTwo, pollPads, turn, extra } from './input.js';
-import { MAD } from './mad.js';
-import { available, open as wire, newCode, inClaude, waiting, offer } from './net.js';
+import { Stage } from './render.js?v=a2ddd640';
+import { clamp, guardSprites, INK } from './ink.js?v=a2ddd640';
+import { View, TAG } from './view.js?v=a2ddd640';
+import { Fight, LEVELS, PERKS, zoneX } from './fight.js?v=a2ddd640';
+import { FOES, BOSSES } from './foes.js?v=a2ddd640';
+import { THEMES } from './level.js?v=a2ddd640';
+import { MOODS, head, cup, leroy } from './leroy.js?v=a2ddd640';
+import { yoav, vase, YM, head as yhead } from './yoav.js?v=a2ddd640';
+import { HEROES, RIVAL } from './heroes.js?v=a2ddd640';
+import { carryKid, FACES, tulaHero, tulaFace, sagiHero, sagiFace } from './friends.js?v=a2ddd640';
+import { bowl, micro, cola, bag } from './gang.js?v=a2ddd640';
+import { audio } from './audio.js?v=a2ddd640';
+import { input, pad2, key, clear, take, dir, touch, initPad, setTwo, pollPads, turn, extra } from './input.js?v=a2ddd640';
+import { MAD } from './mad.js?v=a2ddd640';
+import { available, open as wire, newCode, inClaude, waiting, offer } from './net.js?v=a2ddd640';
 const $ = id => document.getElementById(id), KEY = 'hamatiach-1', stage = new Stage($('cv')), sin = Math.sin;
 let save = { v: 1, hero: 'leroy', m: 3, lvl: 0, perks: {}, score: 0, best: 0, seen: {}, done: 0 }, G = null, V = null, mode = 'title', cine = null, acts = {}, T = 0, from = 0, hudK = '';
 // ---- the frame. A phone held upright gets the whole page on its side, so the street is wide

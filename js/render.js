@@ -1,6 +1,6 @@
 // Stage: scenes draw flat colour + ink to a 2D canvas and lights to a small one.
 // A WebGL pass turns the lighting into printed halftone. Falls back to a multiply blend.
-import { clamp } from './ink.js';
+import { clamp } from './ink.js?v=a2ddd640';
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
 const FS = `precision highp float;varying vec2 v;uniform sampler2D A,B;uniform vec2 R,C;uniform float D,T,F,K,W;
 float dt(vec2 p){p=mat2(.866,.5,-.5,.866)*p/D;return length(fract(p)-.5);}

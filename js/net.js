@@ -6,7 +6,9 @@ const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ', wait = (p, ms) => Promise.race([p, new Pr
 export const newCode = () => Array.from({ length: 4 }, () => ABC[Math.random() * ABC.length | 0]).join('');
 export const inClaude = () => !!window.claude?.use || /claude/.test(location.hostname);
 let room; export const getRoom = () => room ||= window.claude?.use ? window.claude.use('room').catch(() => null) : Promise.resolve(null);
-const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }];
+// two STUN servers to find a direct way, and PeerJS's own free relays (the ones it uses by default) for networks where there is none
+const TURN = ['eu-0', 'us-0'].flatMap(k => [`turn:${k}.turn.peerjs.com:3478`, `turn:${k}.turn.peerjs.com:3478?transport=tcp`]);
+const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }, { urls: TURN, username: 'peerjs', credential: 'peerjsp' }];
 export async function available() { if (inClaude()) return (await wait(getRoom(), 12000)) ? 'room' : null; return typeof RTCPeerConnection === 'function' && /^http/.test(location.protocol) ? 'peer' : null; }
 // the lobby: who is waiting for a friend right now, so nobody has to type a code
 export async function waiting(fn) { const R = await getRoom(); return R ? R.onPeers(({ peers }) => fn(peers.filter(p => !p.sameTab && /^[A-Z]{4}$/.test(p.presence?.open?.c || '')).slice(0, 4).map(p => p.presence.open.c)), () => fn([])) : null; }
